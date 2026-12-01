@@ -1,0 +1,75 @@
+"""Strategies return a target position per bar: 1 = long, 0 = flat.
+The engine applies it on the NEXT bar, so a signal never sees its own future."""
+from __future__ import annotations
+
+from itertools import product
+
+import numpy as np
+
+from . import indicators as ind
+
+
+def _shift(x: np.ndarray) -> np.ndarray:
+    """Previous bar's value (so a breakout compares against levels known before the bar)."""
+    out = np.full_like(x, np.nan)
+    out[1:] = x[:-1]
+    return out
+
+
+def _hold(enter: np.ndarray, exit_: np.ndarray) -> np.ndarray:
+    pos = np.zeros(len(enter))
+    on = 0.0
+    for i in range(len(enter)):
+        if enter[i]:
+            on = 1.0
+        elif exit_[i]:
+            on = 0.0
+        pos[i] = on
+    return pos
+
+
+def buy_and_hold(d):
+    return np.ones(len(d["close"]))
+
+
+def sma_cross(d, fast: int, slow: int):
+    f, s = ind.sma(d["close"], fast), ind.sma(d["close"], slow)
+    return np.nan_to_num((f > s).astype(float))
+
+
+def ema_trend(d, fast: int, slow: int):
+    f, s = ind.ema(d["close"], fast), ind.ema(d["close"], slow)
+    return np.nan_to_num((f > s).astype(float))
+
+
+def donchian(d, entry: int, exit: int):
+    c = d["close"]
+    hi = _shift(ind.rolling_max(d["high"], entry))
+    lo = _shift(ind.rolling_min(d["low"], exit))
+    return _hold(c > hi, c < lo)
+
+
+def rsi_revert(d, n: int, low: int, high: int):
+    r = ind.rsi(d["close"], n)
+    return _hold(r < low, r > high)
+
+
+def bollinger_revert(d, n: int, k: float):
+    c = d["close"]
+    m, sd = ind.sma(c, n), ind.rolling_std(c, n)
+    return _hold(c < m - k * sd, c > m)
+
+
+STRATEGIES = {
+    "sma_cross": (sma_cross, {"fast": [5, 10, 20, 30], "slow": [50, 100, 150, 200]}),
+    "ema_trend": (ema_trend, {"fast": [8, 12, 21], "slow": [34, 55, 89, 144]}),
+    "donchian": (donchian, {"entry": [20, 40, 55, 80], "exit": [10, 20, 30]}),
+    "rsi_revert": (rsi_revert, {"n": [7, 14, 21], "low": [20, 25, 30], "high": [55, 65, 75]}),
+    "bollinger_revert": (bollinger_revert, {"n": [20, 30, 50], "k": [1.5, 2.0, 2.5]}),
+}
+
+
+def grid(params: dict) -> list[dict]:
+    keys = list(params)
+    combos = [dict(zip(keys, v)) for v in product(*params.values())]
+    return [c for c in combos if not ("fast" in c and c["fast"] >= c["slow"])]
