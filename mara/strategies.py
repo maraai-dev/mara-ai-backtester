@@ -60,7 +60,28 @@ def bollinger_revert(d, n: int, k: float):
     return _hold(c < m - k * sd, c > m)
 
 
+def macd(d, fast: int, slow: int, signal: int):
+    c = d["close"]
+    line = ind.ema(c, fast) - ind.ema(c, slow)
+    sig = np.full_like(line, np.nan)
+    ok = ~np.isnan(line)
+    if ok.sum() > signal:
+        sig[ok] = ind.ema(line[ok], signal)
+    return np.nan_to_num((line > sig).astype(float))
+
+
+def rsi_dip_in_trend(d, trend: int, n: int, low: int, high: int):
+    """Buy RSI dips only while price is above a long SMA; exit on RSI recovery or trend loss."""
+    c = d["close"]
+    up = c > ind.sma(c, trend)
+    r = ind.rsi(c, n)
+    return _hold(up & (r < low), (~up) | (r > high))
+
+
 STRATEGIES = {
+    "macd": (macd, {"fast": [8, 12], "slow": [21, 26, 34], "signal": [5, 9]}),
+    "rsi_dip_in_trend": (rsi_dip_in_trend, {"trend": [100, 200], "n": [7, 14],
+                                            "low": [30, 40], "high": [60, 70]}),
     "sma_cross": (sma_cross, {"fast": [5, 10, 20, 30], "slow": [50, 100, 150, 200]}),
     "ema_trend": (ema_trend, {"fast": [8, 12, 21], "slow": [34, 55, 89, 144]}),
     "donchian": (donchian, {"entry": [20, 40, 55, 80], "exit": [10, 20, 30]}),

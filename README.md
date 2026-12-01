@@ -8,19 +8,23 @@ Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the s
 2. **Test** (last 30%) — run those exact parameters on data they never saw.
 3. Compare with plain **buy & hold**. Fees included (0.1% per side).
 
-👉 **Latest results: [results/LEADERBOARD.md](results/LEADERBOARD.md)**
+👉 **Latest results: [results/SUMMARY.md](results/SUMMARY.md)** (per-coin tables and charts: [1h](results/1h/LEADERBOARD.md) · [4h](results/4h/LEADERBOARD.md) · [1d](results/1d/LEADERBOARD.md))
 
-## First findings (BTC / ETH / SOL, 4h, 2021 → Dec 2026)
+## Findings: 20 coins × 1h / 4h / 1d, 7 strategies (run of Dec 2026)
 
-- On BTC and ETH, a slow moving-average trend filter (`sma_cross`) stayed positive out of sample while buy & hold lost ~38%.
-- On SOL every strategy looked great on train (Sharpe up to 1.8) and **lost money on test**. That is what overfitting looks like.
-- Mean reversion (Bollinger) was the worst family across all three coins.
+- **The test period was brutal:** median buy & hold lost about **−60%**. Most strategies "beat" holding mainly because they sat in cash during the drop. Losing less is not making money.
+- **Only one setup made money on the median coin:** RSI mean reversion on 4h (`rsi_revert`): **+8.9% median, profitable on 60% of coins**.
+- **Faster is worse.** On 1h, MACD was profitable on **0 of 20** coins (median −69%). Fees and noise eat fast strategies alive.
+- **Train results lie.** Typical Sharpe drop from train to test is around 1.0. A strategy that shows Sharpe 1.5 on history is usually ~0.5 or below in real life.
+
+Caveats: long/flat only, 0.1% fee, no slippage, and coins listed after 2021 have shorter histories and different test windows.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-python run.py --symbols BTCUSDT ETHUSDT SOLUSDT --interval 4h --start 2021-01-01
+python run.py                                   # 20 coins × 1h/4h/1d
+python run.py --symbols BTCUSDT --intervals 4h  # quick single run
 ```
 
 Data is downloaded from the public Binance API (no keys) and cached in `data/`.
