@@ -10,7 +10,19 @@ Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the s
 
 👉 **Latest results: [results/SUMMARY.md](results/SUMMARY.md)** (per-coin tables and charts: [1h](results/1h/LEADERBOARD.md) · [4h](results/4h/LEADERBOARD.md) · [1d](results/1d/LEADERBOARD.md))
 
-## Findings: 20 coins × 1h / 4h / 1d, 7 strategies (run of Dec 2026)
+## 🆕 Walk-forward on perpetual futures, with shorts
+
+👉 **[results/walkforward/SUMMARY.md](results/walkforward/SUMMARY.md)**
+
+The way a real bot would have run: every month re-pick parameters using only past data, trade the next month, repeat, 2022 → Dec 2026. Binance USDT-M perps, 0.05% fee, **real historical funding**, 13 strategies (6 of them can short) + a "selector bot" that each month switches to whatever worked best recently.
+
+- **Holding perps is expensive.** A buy & hold position on the median coin paid **~24–35% in funding** over the period. The median coin lost ~60–70% on top of that.
+- **Shorting did not save anyone.** Every long+short strategy did worse than its long-only twin. Crypto squeezes shorts hard, and flipping long/short doubles the whipsaw.
+- **The "smart" selector bot lost to simple rules** on every timeframe. Switching to last month's winner = buying what just stopped working.
+- **What survived:** buying RSI dips only in an uptrend on 1h (`rsi_dip_in_trend`: profitable on **16 of 20** coins, median **+31%**) and a plain EMA trend filter on 4h (12 of 20, median +14%). Modest, not magic.
+- **Fast + short = account wipe.** MACD long/short on 1h: median **−99%**.
+
+## Static train/test: 20 coins × 1h / 4h / 1d, 7 strategies (spot, run of Dec 2026)
 
 - **The test period was brutal:** median buy & hold lost about **−60%**. Most strategies "beat" holding mainly because they sat in cash during the drop. Losing less is not making money.
 - **Only one setup made money on the median coin:** RSI mean reversion on 4h (`rsi_revert`): **+8.9% median, profitable on 60% of coins**.
@@ -25,6 +37,7 @@ Caveats: long/flat only, 0.1% fee, no slippage, and coins listed after 2021 have
 pip install -r requirements.txt
 python run.py                                   # 20 coins × 1h/4h/1d
 python run.py --symbols BTCUSDT --intervals 4h  # quick single run
+python wf_run.py                                # walk-forward on perps, long + short
 ```
 
 Data is downloaded from the public Binance API (no keys) and cached in `data/`.
@@ -37,13 +50,16 @@ Data is downloaded from the public Binance API (no keys) and cached in `data/`.
 | `donchian` | buy N-bar high breakout, exit on M-bar low |
 | `rsi_revert` | buy oversold RSI, sell when it recovers |
 | `bollinger_revert` | buy below lower band, sell at the mean |
+| `rsi_dip_in_trend` | buy RSI dips only while price is above a long SMA |
+| `macd` | long while MACD line is above its signal |
+| `*_ls` | long/short versions: short instead of flat (perps only) |
 
-Add your own in `mara/strategies.py`: a function that returns 1 (long) or 0 (flat) per bar, plus a parameter grid.
+Add your own in `mara/strategies.py`: a function that returns 1 (long), 0 (flat) or −1 (short) per bar, plus a parameter grid.
 
 ## Rules of the engine
 
 - Signal at bar close → position from the next bar. No look-ahead.
-- Long / flat only, no leverage.
+- No leverage. Walk-forward charges fees on every change, including strategy switches, plus funding.
 - Metrics: return, max drawdown, annualised Sharpe, number of trades.
 
 ---
