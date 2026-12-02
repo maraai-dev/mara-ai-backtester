@@ -15,6 +15,17 @@ Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the s
 
 👉 **Latest results: [results/SUMMARY.md](results/SUMMARY.md)** (per-coin tables and charts: [1h](results/1h/LEADERBOARD.md) · [4h](results/4h/LEADERBOARD.md) · [1d](results/1d/LEADERBOARD.md))
 
+## 🤖 Live paper bot
+
+👉 **[paper/STATUS.md](paper/STATUS.md)**: open positions, closed trades, bot vs buy & hold, updated every day.
+
+Backtests can always be tuned after the fact. A forward test can't. The winner of the walk-forward (`rsi_dip_in_trend`, 1h) now runs live on virtual money:
+
+- 20 coins, equal weight, long or flat, Binance spot prices, 0.1% fee per side
+- parameters re-picked on the 1st of each month from the previous 6 months only, and committed before the month is traded
+- once a day a [GitHub Action](.github/workflows/paper-bot.yml) walks through every hourly candle since the last run, makes its trades and **commits the journal**, so the history can't be edited quietly
+- no exchange keys, no real money
+
 ## 🐒 Monkey test: skill or luck?
 
 👉 **[results/monkey/MONKEY_TEST.md](results/monkey/MONKEY_TEST.md)**

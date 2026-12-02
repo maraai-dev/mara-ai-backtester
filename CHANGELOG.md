@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02 — Live paper bot
+- `paper/bot.py`: forward test of `rsi_dip_in_trend` 1h on 20 coins with virtual money
+- Daily GitHub Action processes every closed hourly candle since the last run and commits `state.json`, `trades.csv`, `equity.csv`, `STATUS.md` and the equity chart
+- Monthly re-pick of parameters on the previous 6 months, same rule as the walk-forward backtest
+- Coins without fresh spot data are paused automatically (TONUSDT: no Binance spot candles since Jun 2026)
+- 5 new tests for the bot: no double-processing, entry/exit rules, fee math, state carried between runs
+
 ## 2026-12-02 — Skill or luck?
 - **Monkey test** (`monkey_run.py`, `mara/monkey.py`): each walk-forward winner is compared with 500 random bots that make the same trades with the same holding times at random moments. Results: [results/monkey/MONKEY_TEST.md](results/monkey/MONKEY_TEST.md)
 - **Test suite** (`tests/`): no look-ahead check for all 13 strategies, next-bar execution, fee and funding accounting, monkey generator invariants
