@@ -1,0 +1,348 @@
+{
+ "started": "2026-12-02 20:31",
+ "strategy": "rsi_dip_in_trend",
+ "coins": {
+  "BTCUSDT": {
+   "symbol": "BTCUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 59804.01,
+   "start_price": 59804.01,
+   "stale": false,
+   "params": {
+    "trend": 100,
+    "n": 14,
+    "low": 40,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "ETHUSDT": {
+   "symbol": "ETHUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 1677.83,
+   "start_price": 1677.83,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 40,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "SOLUSDT": {
+   "symbol": "SOLUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 72.75,
+   "start_price": 72.75,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "BNBUSDT": {
+   "symbol": "BNBUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 566.44,
+   "start_price": 566.44,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "XRPUSDT": {
+   "symbol": "XRPUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.941,
+   "start_price": 0.941,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "ADAUSDT": {
+   "symbol": "ADAUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.147,
+   "start_price": 0.147,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 40,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "DOGEUSDT": {
+   "symbol": "DOGEUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.05893,
+   "start_price": 0.05893,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 7,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "AVAXUSDT": {
+   "symbol": "AVAXUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 6.504,
+   "start_price": 6.504,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "LINKUSDT": {
+   "symbol": "LINKUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 9.01,
+   "start_price": 9.01,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "DOTUSDT": {
+   "symbol": "DOTUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.67,
+   "start_price": 0.67,
+   "stale": false,
+   "params": {
+    "trend": 100,
+    "n": 7,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "LTCUSDT": {
+   "symbol": "LTCUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 42.49,
+   "start_price": 42.49,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 7,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "TRXUSDT": {
+   "symbol": "TRXUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.2916,
+   "start_price": 0.2916,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "ATOMUSDT": {
+   "symbol": "ATOMUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 1.177,
+   "start_price": 1.177,
+   "stale": false,
+   "params": {
+    "trend": 100,
+    "n": 7,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "NEARUSDT": {
+   "symbol": "NEARUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 3.12,
+   "start_price": 3.12,
+   "stale": false,
+   "params": {
+    "trend": 100,
+    "n": 7,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "UNIUSDT": {
+   "symbol": "UNIUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 4.877,
+   "start_price": 4.877,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 40,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "AAVEUSDT": {
+   "symbol": "AAVEUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 96.95,
+   "start_price": 96.95,
+   "stale": false,
+   "params": {
+    "trend": 100,
+    "n": 7,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "FILUSDT": {
+   "symbol": "FILUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.5216,
+   "start_price": 0.5216,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 30,
+    "high": 70
+   },
+   "month": "2026-12"
+  },
+  "INJUSDT": {
+   "symbol": "INJUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 6.106,
+   "start_price": 6.106,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 7,
+    "low": 30,
+    "high": 60
+   },
+   "month": "2026-12"
+  },
+  "SUIUSDT": {
+   "symbol": "SUIUSDT",
+   "pos": 0,
+   "equity": 1.0,
+   "entry_time": null,
+   "entry_price": null,
+   "last_time": 1796238000000,
+   "last_close": 0.6711,
+   "start_price": 0.6711,
+   "stale": false,
+   "params": {
+    "trend": 200,
+    "n": 14,
+    "low": 40,
+    "high": 60
+   },
+   "month": "2026-12"
+  }
+ }
+}
