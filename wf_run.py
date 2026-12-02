@@ -75,7 +75,7 @@ def main():
             if res is None:
                 print(f"  {sym} {interval}: not enough history, skipped", flush=True)
                 continue
-            curves, t0, t1, fund = res
+            curves, t0, t1, fund, _ = res
             funding_paid.append(fund)
             hold = curves[HOLD].stats()
             rows = []

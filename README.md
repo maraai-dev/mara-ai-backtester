@@ -1,5 +1,10 @@
 # Mara AI · Backtester
 
+[![tests](https://github.com/maraai-dev/mara-ai-backtester/actions/workflows/tests.yml/badge.svg)](https://github.com/maraai-dev/mara-ai-backtester/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+![data](https://img.shields.io/badge/data-Binance%20spot%20%2B%20perps-f0b90b)
+![coins](https://img.shields.io/badge/coins-20-informational)
+
 Simple, honest crypto strategy backtests on real Binance data.
 
 Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the same data they are shown on. This repo does it the other way:
@@ -10,7 +15,22 @@ Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the s
 
 👉 **Latest results: [results/SUMMARY.md](results/SUMMARY.md)** (per-coin tables and charts: [1h](results/1h/LEADERBOARD.md) · [4h](results/4h/LEADERBOARD.md) · [1d](results/1d/LEADERBOARD.md))
 
-## 🆕 Walk-forward on perpetual futures, with shorts
+## 🐒 Monkey test: skill or luck?
+
+👉 **[results/monkey/MONKEY_TEST.md](results/monkey/MONKEY_TEST.md)**
+
+Each walk-forward winner vs **500 random bots** that make the same number of trades with the same holding times, only at random moments. Same coin, period, fees and funding. Pure luck would land around the 50th percentile, with ~1 coin in 20 above the 95th.
+
+| strategy | beats monkeys (median) | coins ≥95th | verdict |
+|---|---:|---:|---|
+| `rsi_dip_in_trend` 1h | **90%** | 4/20 | real edge, probably. Timing beats random clearly |
+| `ema_trend` 4h | 75% | 0/20 | some edge, mostly from *being out* of the market at the right times |
+| `ema_trend` 1d | 56% | 0/20 | ≈ coin flip |
+| selector bot (long+short) 4h | **36%** | 1/20 | worse than random. Chasing last month's winner hurts |
+
+![BTC 1h monkey test](results/monkey/BTC_1h_rsi_dip_in_trend.png)
+
+## Walk-forward on perpetual futures, with shorts
 
 👉 **[results/walkforward/SUMMARY.md](results/walkforward/SUMMARY.md)**
 
@@ -38,7 +58,11 @@ pip install -r requirements.txt
 python run.py                                   # 20 coins × 1h/4h/1d
 python run.py --symbols BTCUSDT --intervals 4h  # quick single run
 python wf_run.py                                # walk-forward on perps, long + short
+python monkey_run.py                            # skill-or-luck test of the winners
+pytest -q                                       # sanity tests (no network)
 ```
+
+History of changes: [CHANGELOG.md](CHANGELOG.md)
 
 Data is downloaded from the public Binance API (no keys) and cached in `data/`.
 

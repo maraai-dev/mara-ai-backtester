@@ -32,6 +32,7 @@ class Curve:
     rets: np.ndarray
     interval: str
     picks: Counter = field(default_factory=Counter)
+    pos: np.ndarray | None = None      # position actually held on each out-of-sample bar
 
     @property
     def equity(self):
@@ -91,6 +92,7 @@ def run_symbol(symbol: str, interval: str, start: str, fee: float):
 
     def stitch(mask: np.ndarray) -> Curve:
         out = np.zeros(m - train)
+        held = np.zeros(m - train, dtype=np.int8)
         picks = Counter()
         prev = None
         idx_all = np.flatnonzero(mask)
@@ -105,9 +107,10 @@ def run_symbol(symbol: str, interval: str, start: str, fee: float):
             prev_pos = P[prev, s - 1] if prev is not None else 0
             seg[0] -= abs(int(P[best, s - 1]) - int(prev_pos)) * fee   # switching cost
             out[s - train:e - train] = seg
+            held[s - train:e - train] = P[best, s:e]
             picks[combos[best][0]] += 1
             prev = best
-        return Curve(out, interval, picks)
+        return Curve(out, interval, picks, held)
 
     fams = [c[0] for c in combos]
     is_lo = np.array([c[2] for c in combos])
@@ -117,6 +120,7 @@ def run_symbol(symbol: str, interval: str, start: str, fee: float):
 
     hold = rets[train:] - fund[train:]
     hold[0] -= fee
-    curves["buy & hold (perp)"] = Curve(hold, interval)
+    curves["buy & hold (perp)"] = Curve(hold, interval, pos=np.ones(m - train, dtype=np.int8))
     t0, t1 = d["time"][train + 1], d["time"][-1]
-    return curves, t0, t1, float(fund[train:].sum())
+    ctx = {"rets": rets[train:], "fund": fund[train:], "fee": fee}
+    return curves, t0, t1, float(fund[train:].sum()), ctx
