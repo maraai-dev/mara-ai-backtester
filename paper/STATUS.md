@@ -2,20 +2,22 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (0 days) · last update 2026-12-02 20:31 UTC
+Live since **2026-12-02 20:31 UTC** (0 days) · last update 2026-12-03 02:24 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **+0.00%** | +0.00% |
-| open positions | 0 / 19 | 19 / 19 |
+| return since start | **-0.01%** | -0.80% |
+| open positions | 1 / 19 | 19 / 19 |
 | closed trades | 0 | — |
 | win rate | — | — |
 
-_Equity chart appears after the second daily run._
+![equity](equity.png)
 
 ## Open positions
 
-None right now: waiting for RSI dips inside an uptrend.
+| coin | since (UTC) | entry | last | unrealised |
+|---|---|---:|---:|---:|
+| DOGEUSDT | 2026-12-02 22:00 | 0.05826 | 0.05824 | -0.03% |
 
 ## Last 15 closed trades
 
