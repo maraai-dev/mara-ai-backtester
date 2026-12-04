@@ -2,11 +2,11 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (1 days) · last update 2026-12-04 02:19 UTC
+Live since **2026-12-02 20:31 UTC** (1 days) · last update 2026-12-04 12:06 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.22%** | -3.98% |
+| return since start | **-0.22%** | -7.36% |
 | open positions | 0 / 19 | 19 / 19 |
 | closed trades | 1 | — |
 | win rate | 0% | — |
