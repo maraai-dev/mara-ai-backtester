@@ -7,6 +7,9 @@
 
 Simple, honest crypto strategy backtests on real Binance data.
 
+### 🌐 Dashboard: **[maraai-dev.github.io/mara-ai-backtester](https://maraai-dev.github.io/mara-ai-backtester/)**
+Live paper bot, walk-forward results for every coin and the skill-or-luck test as interactive charts. Updates every day.
+
 Most "this strategy made 400%" posts are curve-fitted: parameters tuned on the same data they are shown on. This repo does it the other way:
 
 1. **Train** (first 70% of history) — pick the best parameters for each strategy.

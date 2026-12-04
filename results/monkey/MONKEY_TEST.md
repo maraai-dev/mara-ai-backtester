@@ -1,6 +1,6 @@
 # Mara AI — monkey test: skill or luck?
 
-Run: 2026-12-02 10:50 UTC · 500 monkeys per coin
+Run: 2026-12-04 12:01 UTC · 500 monkeys per coin
 
 For each coin we take the strategy's real walk-forward trades and build random bots that make **the same number of trades with the same holding times**, just at random moments. Same coin, same period, same fees and funding.
 

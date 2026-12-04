@@ -1,6 +1,6 @@
 # Mara AI — walk-forward on perpetual futures
 
-Run: 2026-12-01 21:53 UTC · computed in 11 min
+Run: 2026-12-04 12:01 UTC · computed in 2 min
 
 Every month the parameters are **re-picked using only past data**, then traded for the next month. The monthly pieces are stitched into one out-of-sample curve: this is how a bot would actually have run.
 

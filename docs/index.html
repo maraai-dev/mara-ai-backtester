@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara AI · honest crypto bot research</title>
+<meta name="description" content="Open-source crypto strategy research: walk-forward tests, monkey tests and a live paper-trading bot. Losers shown next to winners.">
+<meta property="og:title" content="Mara AI · honest crypto bot research">
+<meta property="og:description" content="Walk-forward backtests on 20 coins, a skill-or-luck monkey test and a bot trading live on paper every day.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M7 22 L12 13 L16 18 L20 9 L25 22' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --surface-1: #ffffff; --border: #e3e6ea;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #eceef1;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #6a4ce2; --hold: #8a8f98;
+  --pos: #257de0; --neg: #ec4647; --accent-bg: #eef5fe;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111214; --surface-1: #191919; --border: #2c2e33;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #26282c;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #9887ef; --hold: #8a8f98;
+    --pos: #338ced; --neg: #eb6263; --accent-bg: #16253a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--s1); text-decoration: none; } a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); background: var(--surface-1); position: sticky; top: 0; z-index: 5; }
+header .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.logo { font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: var(--text-primary); display: flex; gap: 8px; align-items: center; }
+.logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--s1); display: inline-block; }
+nav { display: flex; gap: 18px; font-size: 14px; } nav a { color: var(--text-secondary); }
+header .gh { margin-left: auto; font-size: 14px; }
+.hero { padding: 44px 0 20px; }
+.hero h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.02em; max-width: 760px; }
+.hero p { color: var(--text-secondary); max-width: 720px; margin: 0; font-size: 16px; }
+section { padding: 26px 0; }
+h2 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--text-secondary); margin: 0 0 18px; max-width: 760px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 14px; }
+@media (max-width: 500px) { .kpi .value { font-size: 23px; } .card { padding: 14px; } }
+.kpi .label { font-size: 13px; color: var(--text-secondary); }
+.kpi .value { font-size: 28px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi .note { font-size: 12.5px; color: var(--text-secondary); }
+.two { grid-template-columns: 1fr 1fr; } @media (max-width: 820px) { .two { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } nav { display: none; } }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--text-secondary); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.chart .lbl { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  white-space: nowrap; display: none; z-index: 3; font-variant-numeric: tabular-nums; }
+.tip .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.tip .k { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+.sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--text-secondary); margin: 0 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
+.seg button { border: 0; background: none; color: var(--text-secondary); padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.seg button.on { background: var(--accent-bg); color: var(--s1); font-weight: 600; }
+select { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 12.5px; border-bottom: 1px solid var(--border); padding: 7px 8px; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+th.n, td.n { text-align: right; }
+tr.hl td { font-weight: 650; }
+.tablewrap { overflow-x: auto; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+.muted { color: var(--text-secondary); font-size: 13px; }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--accent-bg); color: var(--s1); }
+.verdict { font-size: 13px; color: var(--text-secondary); }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13.5px; margin-top: 12px; }
+footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 40px; color: var(--text-secondary); font-size: 13.5px; }
+ul.facts { margin: 0; padding-left: 18px; } ul.facts li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i></i>Mara AI</a>
+  <nav><a href="#live">Live bot</a><a href="#walkforward">Walk-forward</a><a href="#monkey">Skill or luck</a><a href="#method">Method</a></nav>
+  <a class="gh" href="https://github.com/maraai-dev/mara-ai-backtester">GitHub ↗</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Crypto trading bots, tested honestly.</h1>
+    <p>20 coins, 13 strategies, 5 years of out-of-sample walk-forward, a skill-or-luck test against 500 random bots, and a bot trading live on paper every day. Losers shown next to winners. Open source.</p>
+  </div>
+
+  <section id="live">
+    <h2>🤖 Live paper bot</h2>
+    <p class="sub" id="live-sub">Loading…</p>
+    <div class="grid kpis" id="live-kpis"></div>
+    <div class="card">
+      <div class="legend" id="live-legend"></div>
+      <div class="chart" id="live-chart"></div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3 style="margin:0 0 8px;font-size:16px">Open positions</h3><div class="tablewrap" id="live-open"></div></div>
+      <div class="card"><h3 style="margin:0 0 8px;font-size:16px">Recent closed trades</h3><div class="tablewrap" id="live-trades"></div></div>
+    </div>
+  </section>
+
+  <section id="walkforward">
+    <h2>📈 Walk-forward on perpetual futures</h2>
+    <p class="sub">Every month the strategy re-tunes itself on past data only, then trades the next month. 2022 → today, Binance USDT-M perps, 0.05% fee, real funding. This is how a bot would actually have run.</p>
+    <div class="controls"><div class="seg" id="wf-int"></div></div>
+    <div class="grid kpis" id="wf-kpis"></div>
+    <div class="card">
+      <h3 style="margin:0 0 2px;font-size:16px">Median out-of-sample return across 20 coins</h3>
+      <p class="muted" style="margin:0 0 10px">Bold rows are the benchmarks. <span style="color:var(--pos)">■</span> gain · <span style="color:var(--neg)">■</span> loss</p>
+      <div class="chart" id="wf-bars"></div>
+      <details><summary>Show as table</summary><div class="tablewrap" id="wf-table"></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="controls" style="margin-bottom:6px">
+        <h3 style="margin:0;font-size:16px">Explore a coin</h3>
+        <select id="wf-coin" aria-label="Coin"></select>
+        <span class="muted" id="wf-coin-range"></span>
+      </div>
+      <div class="legend" id="wf-legend"></div>
+      <div class="chart" id="wf-chart"></div>
+      <p class="muted" style="margin:8px 0 0">Equity on a log scale, start = 1×. Hover for values.</p>
+    </div>
+  </section>
+
+  <section id="monkey">
+    <h2>🐒 Skill or luck?</h2>
+    <p class="sub">Each strategy vs <b id="mk-n">500</b> random bots per coin that make the same number of trades with the same holding times, just at random moments. 50% = coin-flip timing; 95%+ is hard to explain by luck.</p>
+    <div class="card">
+      <div class="chart" id="mk-bars"></div>
+      <div class="tablewrap" style="margin-top:10px" id="mk-table"></div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>Method & caveats</h2>
+    <div class="card">
+      <ul class="facts">
+        <li>Data: public Binance API. Backtests on USDT-M perpetuals with real funding; the live bot uses spot prices.</li>
+        <li>Signals are computed at a candle's close and traded from the next candle. Automated tests check that no strategy can see the future.</li>
+        <li>No leverage, no slippage model. Coins listed after 2021 have shorter histories.</li>
+        <li>The live bot's parameters are picked on the 1st of each month from the previous 6 months and committed to git before the month is traded. Every trade is in the commit history.</li>
+        <li>Nothing here is financial advice. Backtests describe the past.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Built by <b>Mara AI</b> with Claude · <a href="https://github.com/maraai-dev/mara-ai-backtester">source code</a> ·
+  data updated <span id="built">—</span> UTC
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pct = (x, d = 1) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const cls = x => x >= 0 ? "pos" : "neg";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmtDate = s => { const d = new Date(s.replace(" ", "T") + (s.length > 10 ? "Z" : "T00:00Z"));
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" }); };
+
+function legend(node, series) {
+  node.innerHTML = series.map(s => `<span><i class="sw" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+}
+
+/* ---------- line chart with crosshair tooltip ---------- */
+function lineChart(node, { x, series, log = false, fmt = v => v.toFixed(2) + "×", height = 300, labels = true }) {
+  node.innerHTML = "";
+  const W = node.clientWidth || 800, H = height, m = { l: 52, r: labels ? (W < 500 ? 86 : 120) : 14, t: 10, b: 26 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, node);
+  const tip = document.createElement("div"); tip.className = "tip"; node.appendChild(tip);
+  const all = series.flatMap(s => s.values).filter(v => v != null && isFinite(v) && (!log || v > 0));
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (lo === hi) { lo -= log ? lo * 0.05 : 0.01; hi += log ? hi * 0.05 : 0.01; }
+  const tf = log ? Math.log : v => v;
+  const pad = (tf(hi) - tf(lo)) * 0.06;
+  const y0 = tf(lo) - pad, y1 = tf(hi) + pad;
+  const n = x.length;
+  const X = i => m.l + (n === 1 ? 0.5 : i / (n - 1)) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (tf(v) - y0) / (y1 - y0)) * (H - m.t - m.b);
+  // ticks
+  let ticks = [];
+  if (log) {
+    const cands = [0.01,0.02,0.05,0.1,0.2,0.25,0.5,0.75,1,1.5,2,3,4,5,8,10,20,50];
+    ticks = cands.filter(t => tf(t) >= y0 && tf(t) <= y1);
+    if (ticks.length > 6) ticks = ticks.filter((_, i) => i % 2 === 0 || ticks[i] === 1);
+  } else {
+    const span = y1 - y0, step = [0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1].find(s => span / s <= 6) || 1;
+    for (let t = Math.ceil(y0 / step) * step; t <= y1; t += step) ticks.push(+t.toFixed(6));
+  }
+  for (const t of ticks) {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css(t === 1 && log || (!log && t === 1) ? "--border" : "--grid"),
+      "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
+  }
+  const xt = Math.max(Math.min(5, n, Math.floor((W - m.l - m.r) / 80)), Math.min(2, n));
+  for (let k = 0; k < xt; k++) {
+    const i = Math.round(k * (n - 1) / Math.max(xt - 1, 1));
+    el("text", { x: X(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === xt - 1 ? "end" : "middle" }, svg).textContent = fmtDate(x[i]);
+  }
+  // lines
+  for (const s of series) {
+    const d = s.values.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.width || 2, "stroke-linejoin": "round",
+      "stroke-linecap": "round", ...(s.dash ? { "stroke-dasharray": "5 4" } : {}) }, svg);
+    if (n === 1) el("circle", { cx: X(0), cy: Y(s.values[0]), r: 4, fill: s.color }, svg);
+  }
+  // direct labels (de-collided)
+  if (labels) {
+    const ends = series.map(s => ({ s, y: Y(s.values[n - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    for (const e of ends) {
+      el("text", { x: W - m.r + 8, y: e.y + 4, class: "lbl" }, svg).textContent =
+        `${e.s.short || e.s.name} ${fmt(e.s.values[n - 1])}`;
+    }
+  }
+  // hover
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: css("--text-secondary"), "stroke-width": 1, opacity: 0 }, svg);
+  const dots = series.map(s => el("circle", { r: 4, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2, opacity: 0 }, svg));
+  const hit = el("rect", { x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: "transparent" }, svg);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", .5);
+    series.forEach((s, k) => { dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(s.values[i])); dots[k].setAttribute("opacity", 1); });
+    tip.innerHTML = `<div style="font-weight:600;margin-bottom:4px">${fmtDate(x[i])}</div>` +
+      [...series].sort((a, b) => b.values[i] - a.values[i]).map(s =>
+        `<div class="row"><span class="k"><i class="sw" style="background:${s.color}"></i>${esc(s.name)}</span><b>${fmt(s.values[i])}</b></div>`).join("");
+    tip.style.display = "block";
+    const left = X(i) * (r.width / W);
+    tip.style.left = (left + tip.offsetWidth + 16 > r.width ? left - tip.offsetWidth - 12 : left + 12) + "px";
+    tip.style.top = "8px";
+  };
+  const leave = () => { tip.style.display = "none"; cross.setAttribute("opacity", 0); dots.forEach(d => d.setAttribute("opacity", 0)); };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerleave", leave);
+}
+
+/* ---------- horizontal bars (diverging around 0, or 0..1 with refs) ---------- */
+function barChart(node, rows, { fmt = v => pct(v), domain, refs = [], color, bold = () => false, tipText }) {
+  node.innerHTML = "";
+  const W = node.clientWidth || 800, rowH = 26, m = { l: W < 500 ? 124 : 168, r: W < 500 ? 40 : 64, t: refs.length ? 18 : 4, b: 4 };
+  const H = m.t + rows.length * rowH + m.b;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, node);
+  const tip = document.createElement("div"); tip.className = "tip"; node.appendChild(tip);
+  const vals = rows.map(r => r.value);
+  let [d0, d1] = domain || [Math.min(0, ...vals), Math.max(0, ...vals)];
+  if (!domain) { const room = (d1 - d0) * (W < 500 ? 0.32 : 0.14); if (d0 < 0) d0 -= room; if (d1 > 0) d1 += room * 0.3; }
+  const X = v => m.l + (v - d0) / (d1 - d0) * (W - m.l - m.r);
+  for (const ref of refs) {
+    el("line", { x1: X(ref.v), x2: X(ref.v), y1: m.t - 4, y2: H - m.b, stroke: css("--text-secondary"), "stroke-dasharray": "3 3", "stroke-width": 1 }, svg);
+    el("text", { x: X(ref.v), y: 11, "text-anchor": "middle" }, svg).textContent = ref.label;
+  }
+  if (d0 < 0) el("line", { x1: X(0), x2: X(0), y1: m.t - 2, y2: H - m.b, stroke: css("--border"), "stroke-width": 1 }, svg);
+  rows.forEach((r, i) => {
+    const y = m.t + i * rowH, h = rowH - 9, base = d0 < 0 ? 0 : d0;
+    const xa = X(Math.min(base, r.value)), xb = X(Math.max(base, r.value));
+    const c = color ? color(r) : (r.value >= 0 ? css("--pos") : css("--neg"));
+    const t = el("text", { x: m.l - 10, y: y + h / 2 + 4, "text-anchor": "end",
+      ...(bold(r) ? { class: "lbl" } : {}) }, svg); t.textContent = r.label;
+    // rounded data-end, flat at baseline
+    const w = Math.max(xb - xa, 1.5), rr = Math.min(4, w / 2);
+    const neg = r.value < base;
+    const path = neg
+      ? `M${xb},${y} H${xa + rr} Q${xa},${y} ${xa},${y + rr} V${y + h - rr} Q${xa},${y + h} ${xa + rr},${y + h} H${xb} Z`
+      : `M${xa},${y} H${xa + w - rr} Q${xa + w},${y} ${xa + w},${y + rr} V${y + h - rr} Q${xa + w},${y + h} ${xa + w - rr},${y + h} H${xa} Z`;
+    el("path", { d: path, fill: c, opacity: bold(r) ? 1 : .85 }, svg);
+    el("text", { x: neg ? xa - 6 : xa + w + 6, y: y + h / 2 + 4, "text-anchor": neg ? "end" : "start" }, svg).textContent = fmt(r.value);
+    const hit = el("rect", { x: 0, y: y - 4, width: W, height: rowH, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const b = svg.getBoundingClientRect();
+      tip.innerHTML = tipText ? tipText(r) : `<b>${esc(r.label)}</b><br>${fmt(r.value)}`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4) + "px";
+      tip.style.top = (y * b.height / H + rowH) + "px";
+    });
+    hit.addEventListener("pointerleave", () => tip.style.display = "none");
+  });
+}
+
+function table(node, cols, rows, hl = () => false) {
+  node.innerHTML = `<table><thead><tr>${cols.map(c => `<th class="${c.n ? "n" : ""}">${c.h}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr class="${hl(r) ? "hl" : ""}">${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.f(r)}</td>`).join("")}</tr>`).join("") +
+    "</tbody></table>";
+}
+function kpis(node, items) {
+  node.innerHTML = items.map(k => `<div class="card kpi"><div class="label">${k.label}</div>
+    <div class="value ${k.cls || ""}">${k.value}</div><div class="note">${k.note || ""}</div></div>`).join("");
+}
+
+/* ---------- sections ---------- */
+const NICE = { "buy & hold (perp)": "Buy & hold", "BEST long+short": "Selector bot (L+S)", "BEST long-only": "Selector bot (long)" };
+const nice = s => NICE[s] || s;
+const BENCH = s => s in NICE;
+
+function renderLive(p) {
+  const eq = p.equity, last = eq[eq.length - 1] || { bot: 1, hold: 1, open: 0 };
+  const days = p.started ? Math.floor((Date.now() - new Date(p.started.replace(" ", "T") + "Z")) / 864e5) : 0;
+  const wins = p.trades.filter(t => t.pnl > 0).length;
+  $("#live-sub").innerHTML = `Strategy <code>${esc(p.strategy)}</code> on 1h candles · long or flat · ${p.params.filter(x => !x.stale).length} coins, equal weight · virtual money · ` +
+    `live since <b>${esc(p.started)} UTC</b>. Updated daily by a GitHub Action that commits every trade.`;
+  kpis($("#live-kpis"), [
+    { label: "Bot return since start", value: pct(last.bot - 1, 2), cls: cls(last.bot - 1) },
+    { label: "Buy & hold, same coins", value: pct(last.hold - 1, 2), cls: cls(last.hold - 1) },
+    { label: "Days live", value: days, note: `${eq.length} daily updates` },
+    { label: "Closed trades", value: p.trades.length, note: p.trades.length ? `${Math.round(wins / p.trades.length * 100)}% winners` : "none yet" },
+    { label: "Open now", value: `${last.open}`, note: "positions" },
+  ]);
+  const series = [
+    { name: "Mara AI bot", short: "Bot", color: css("--s1"), values: eq.map(r => r.bot - 1) },
+    { name: "Buy & hold", short: "Hold", color: css("--hold"), values: eq.map(r => r.hold - 1), dash: true },
+  ];
+  legend($("#live-legend"), series);
+  lineChart($("#live-chart"), { x: eq.map(r => r.t), series, fmt: v => pct(v, 1), height: 260 });
+  table($("#live-open"), [
+    { h: "Coin", f: r => r.symbol.replace("USDT", "") }, { h: "Since (UTC)", f: r => r.since },
+    { h: "Entry", n: 1, f: r => r.entry_price }, { h: "Unrealised", n: 1, f: r => `<span class="${cls(r.pnl)}">${pct(r.pnl, 2)}</span>` },
+  ], p.open);
+  if (!p.open.length) $("#live-open").innerHTML = `<p class="muted">Flat right now: waiting for RSI dips inside an uptrend.</p>`;
+  table($("#live-trades"), [
+    { h: "Coin", f: r => r.symbol.replace("USDT", "") }, { h: "Exit (UTC)", f: r => r.exit },
+    { h: "Hours", n: 1, f: r => r.hours }, { h: "P&L", n: 1, f: r => `<span class="${cls(r.pnl)}">${pct(r.pnl, 2)}</span>` },
+  ], p.trades.slice(-10).reverse());
+  if (!p.trades.length) $("#live-trades").innerHTML = `<p class="muted">No closed trades yet.</p>`;
+}
+
+let WF, wfInt = "4h";
+const CURVE_COLORS = () => ({ "buy & hold (perp)": css("--hold"), "rsi_dip_in_trend": css("--s1"),
+  "ema_trend": css("--s2"), "donchian": css("--s3"), "BEST long+short": css("--s4") });
+
+function renderWF() {
+  const I = WF.intervals[wfInt];
+  $("#wf-int").innerHTML = Object.keys(WF.intervals).map(k => `<button class="${k === wfInt ? "on" : ""}" data-k="${k}">${k}</button>`).join("");
+  $("#wf-int").querySelectorAll("button").forEach(b => b.onclick = () => { wfInt = b.dataset.k; renderWF(); });
+  const best = I.summary.find(r => !BENCH(r.strategy));
+  const sel = I.summary.find(r => r.strategy === "BEST long+short");
+  kpis($("#wf-kpis"), [
+    { label: "Buy & hold, median coin", value: pct(I.median_hold, 0), cls: cls(I.median_hold) },
+    { label: "Funding paid by a holder", value: pct(-I.median_funding, 0), cls: "neg", note: "median, over the test period" },
+    { label: "Best strategy, median coin", value: pct(best.ret, 0), cls: cls(best.ret), note: `${esc(best.strategy)} · profitable on ${best.profitable}/${best.coins}` },
+    { label: "Selector bot, median coin", value: pct(sel.ret, 0), cls: cls(sel.ret), note: "switches to last month's winner" },
+  ]);
+  barChart($("#wf-bars"), I.summary.map(r => ({ label: nice(r.strategy), value: r.ret, r })), {
+    bold: r => BENCH(r.r.strategy),
+    tipText: r => `<b>${esc(r.label)}</b><br>median return ${pct(r.r.ret)}<br>profitable ${r.r.profitable}/${r.r.coins} · beats hold ${r.r.beats}/${r.r.coins}<br>median max DD ${pct(r.r.dd, 0)} · Sharpe ${r.r.sharpe.toFixed(2)}`,
+  });
+  table($("#wf-table"), [
+    { h: "Strategy", f: r => esc(nice(r.strategy)) }, { h: "Profitable", n: 1, f: r => `${r.profitable}/${r.coins}` },
+    { h: "Beats hold", n: 1, f: r => BENCH(r.strategy) && r.strategy.startsWith("buy") ? "—" : `${r.beats}/${r.coins}` },
+    { h: "Median return", n: 1, f: r => `<span class="${cls(r.ret)}">${pct(r.ret)}</span>` },
+    { h: "CAGR", n: 1, f: r => pct(r.cagr) }, { h: "Max DD", n: 1, f: r => pct(r.dd, 0) }, { h: "Sharpe", n: 1, f: r => r.sharpe.toFixed(2) },
+  ], I.summary, r => BENCH(r.strategy));
+  const coins = Object.keys(I.coins), cur = $("#wf-coin").value;
+  $("#wf-coin").innerHTML = coins.map(c => `<option value="${c}">${c.replace("USDT", "")}</option>`).join("");
+  $("#wf-coin").value = coins.includes(cur) ? cur : coins[0];
+  renderCoin();
+}
+
+function renderCoin() {
+  const c = WF.intervals[wfInt].coins[$("#wf-coin").value];
+  $("#wf-coin-range").textContent = `out-of-sample ${c.t0} → ${c.t1}`;
+  const t0 = new Date(c.t0).getTime(), t1 = new Date(c.t1).getTime();
+  const n = Object.values(c.curves)[0].length;
+  const x = Array.from({ length: n }, (_, i) => new Date(t0 + (t1 - t0) * i / (n - 1)).toISOString().slice(0, 10));
+  const colors = CURVE_COLORS();
+  const series = Object.entries(c.curves).map(([k, v]) => ({ name: nice(k), short: nice(k).split(" ")[0], color: colors[k],
+    values: v, dash: k.startsWith("buy"), width: k.startsWith("buy") ? 1.6 : 2 }));
+  legend($("#wf-legend"), series);
+  lineChart($("#wf-chart"), { x, series, log: true, labels: false, height: 320 });
+}
+
+function renderMonkey(M) {
+  $("#mk-n").textContent = M.monkeys;
+  const rows = M.tests.map(t => ({ label: `${nice(t.strategy)} · ${t.interval}`, value: t.median_pct, t }));
+  barChart($("#mk-bars"), rows, {
+    domain: [0, 1], fmt: v => Math.round(v * 100) + "%", refs: [{ v: .5, label: "luck 50%" }, { v: .95, label: "95%" }],
+    color: () => css("--s1"),
+    tipText: r => `<b>${esc(r.label)}</b><br>beats ${Math.round(r.value * 100)}% of random bots on the median coin<br>coins above 95th: ${r.t.above95}/${r.t.coins.length}`,
+  });
+  const verdict = p => p >= .85 ? "probably real edge" : p >= .65 ? "some edge" : p >= .45 ? "≈ coin flip" : "worse than random";
+  table($("#mk-table"), [
+    { h: "Strategy", f: r => `${esc(nice(r.strategy))} <span class="pill">${r.interval}</span>` },
+    { h: "Beats monkeys (median)", n: 1, f: r => Math.round(r.median_pct * 100) + "%" },
+    { h: "Coins ≥95th", n: 1, f: r => `${r.above95}/${r.coins.length}` },
+    { h: "Verdict", f: r => `<span class="verdict">${verdict(r.median_pct)}</span>` },
+  ], M.tests);
+}
+
+async function load(name) { const r = await fetch(`data/${name}.json`, { cache: "no-store" }); return r.ok ? r.json() : null; }
+(async () => {
+  const [P, W, M, meta] = await Promise.all(["paper", "walkforward", "monkey", "meta"].map(load));
+  const draw = () => { if (P) renderLive(P); if (W) { WF = W; renderWF(); } if (M) renderMonkey(M); };
+  $("#wf-coin").onchange = renderCoin;
+  if (meta) $("#built").textContent = meta.built;
+  draw();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+})();
+</script>
+</body>
+</html>

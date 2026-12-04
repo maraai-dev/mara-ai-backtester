@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Dashboard on GitHub Pages
+- `docs/index.html`: one-page dashboard, no frameworks and no external scripts. Hand-built SVG charts with hover tooltips, light and dark themes, works on phones
+- Live bot section: bot vs buy & hold, open positions, recent trades
+- Walk-forward section: 1h / 4h / 1d switch, median return per strategy, and a coin explorer with equity curves for all 20 coins
+- Skill-or-luck section: monkey test percentiles with 50% and 95% reference lines
+- `site/build.py` collects the data into `docs/data/*.json`; the daily paper-bot workflow now rebuilds it, so the site updates itself
+- `wf_run.py` and `monkey_run.py` also export JSON (summary, per-coin stats, downsampled equity curves)
+
 ## 2026-12-02 — Live paper bot
 - `paper/bot.py`: forward test of `rsi_dip_in_trend` 1h on 20 coins with virtual money
 - Daily GitHub Action processes every closed hourly candle since the last run and commits `state.json`, `trades.csv`, `equity.csv`, `STATUS.md` and the equity chart

@@ -7,6 +7,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import zlib
 import statistics as st
 import time
@@ -65,6 +66,7 @@ def main():
     ]
     details = []
     cache = {}
+    site = {"monkeys": a.monkeys, "tests": []}
     for interval, strat in TESTS:
         rows = []
         for sym in a.symbols:
@@ -109,6 +111,13 @@ def main():
             f"| {interval} | {strat} | {st.median(ps)*100:.0f}% | {sum(p >= 0.95 for p in ps)}/{len(ps)} "
             f"| {sum(p <= 0.05 for p in ps)}/{len(ps)} | {pct(st.median(r[2] for r in rows))} "
             f"| {pct(st.median(r[3] for r in rows))} |")
+        site["tests"].append({
+            "interval": interval, "strategy": strat,
+            "median_pct": round(st.median(ps), 3),
+            "above95": sum(p >= 0.95 for p in ps), "below5": sum(p <= 0.05 for p in ps),
+            "coins": [{"symbol": s_, "pct": round(p, 3), "ret": round(r, 4), "monkey": round(m, 4)}
+                      for s_, p, r, m, _ in rows],
+        })
         details += ["", f"### {interval} · {strat}", "",
                     "| coin | strategy | median monkey | beats monkeys | trades |",
                     "|---|---:|---:|---:|---:|"]
@@ -117,6 +126,8 @@ def main():
 
     md += ["", f"Computed in {(time.time()-t_start)/60:.0f} min.", "", "## Details", ""] + details
     (OUT / "MONKEY_TEST.md").write_text("\n".join(md), encoding="utf-8")
+    site["generated"] = f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M}"
+    (OUT / "monkey.json").write_text(json.dumps(site, separators=(",", ":"), default=lambda o: o.item()), encoding="utf-8")
     print(f"ALL DONE in {(time.time()-t_start)/60:.1f} min", flush=True)
 
 
