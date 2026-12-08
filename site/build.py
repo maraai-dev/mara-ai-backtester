@@ -48,7 +48,8 @@ def paper() -> dict:
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "paper.json").write_text(json.dumps(paper(), separators=(",", ":")), encoding="utf-8")
-    for src in (ROOT / "results/walkforward/walkforward.json", ROOT / "results/monkey/monkey.json"):
+    for src in (ROOT / "results/walkforward/walkforward.json", ROOT / "results/monkey/monkey.json",
+                ROOT / "results/seasonality/seasonality.json"):
         if src.exists():
             shutil.copyfile(src, OUT / src.name)
     (OUT / "meta.json").write_text(json.dumps(

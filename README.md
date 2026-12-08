@@ -29,6 +29,17 @@ Backtests can always be tuned after the fact. A forward test can't. The winner o
 - once a day a [GitHub Action](.github/workflows/paper-bot.yml) walks through every hourly candle since the last run, makes its trades and **commits the journal**, so the history can't be edited quietly
 - no exchange keys, no real money
 
+## ⏰ Is there a best hour to hold crypto?
+
+👉 **[results/seasonality/SEASONALITY.md](results/seasonality/SEASONALITY.md)**
+
+![weekday x hour heatmap](results/seasonality/heatmap.png)
+
+20 coins, every hour since 2021. The pattern looks real: **21:00 UTC** is up on 95% of coins, **14:00 UTC** down on 90%. But:
+
+- **It doesn't repeat.** Correlation of the hour profile between 2021-23 and 2024-26 is **−0.09**, which means none.
+- **It doesn't survive fees.** Holding each coin only in its best 4 hours (picked on the first half, traded on the second): median **−26% before fees, −99.8% after** 0.1% per side. Buy & hold over the same period: −37%.
+
 ## 🐒 Monkey test: skill or luck?
 
 👉 **[results/monkey/MONKEY_TEST.md](results/monkey/MONKEY_TEST.md)**

@@ -87,7 +87,7 @@ ul.facts { margin: 0; padding-left: 18px; } ul.facts li { margin: 4px 0; }
 <body>
 <header><div class="wrap">
   <a class="logo" href="#"><i></i>Mara AI</a>
-  <nav><a href="#live">Live bot</a><a href="#walkforward">Walk-forward</a><a href="#monkey">Skill or luck</a><a href="#method">Method</a></nav>
+  <nav><a href="#live">Live bot</a><a href="#walkforward">Walk-forward</a><a href="#monkey">Skill or luck</a><a href="#hours">Best hour</a><a href="#method">Method</a></nav>
   <a class="gh" href="https://github.com/maraai-dev/mara-ai-backtester">GitHub ↗</a>
 </div></header>
 
@@ -140,6 +140,16 @@ ul.facts { margin: 0; padding-left: 18px; } ul.facts li { margin: 4px 0; }
     <div class="card">
       <div class="chart" id="mk-bars"></div>
       <div class="tablewrap" style="margin-top:10px" id="mk-table"></div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <h2>⏰ Is there a best hour to hold crypto?</h2>
+    <p class="sub">Median hourly return of 20 coins for every weekday × hour (UTC), 2021 → today. The pattern looks tempting. Then we checked whether it repeats and whether it survives fees.</p>
+    <div class="grid kpis" id="sz-kpis"></div>
+    <div class="card">
+      <div class="legend"><span><i class="sw" style="background:var(--neg);width:14px;height:10px"></i>loses on average</span><span><i class="sw" style="background:var(--pos);width:14px;height:10px"></i>gains on average</span><span class="muted">1 bp = 0.01% per hour · hover a cell</span></div>
+      <div class="chart" id="sz-heat"></div>
     </div>
   </section>
 
@@ -404,10 +414,57 @@ function renderMonkey(M) {
   ], M.tests);
 }
 
+/* ---------- weekday x hour heatmap ---------- */
+function mix(a, b, t) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+function heatmap(node, S) {
+  node.innerHTML = "";
+  const W = node.clientWidth || 800, m = { l: 40, r: 6, t: 4, b: 22 };
+  const cw = (W - m.l - m.r) / 24, ch = Math.max(18, Math.min(30, cw * 0.9));
+  const H = m.t + ch * 7 + m.b;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Weekday by hour heatmap" }, node);
+  const tip = document.createElement("div"); tip.className = "tip"; node.appendChild(tip);
+  const lim = Math.max(...S.cell.flat().map(Math.abs));
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const mid = dark ? "#383838" : "#efefef", pos = css("--pos"), neg = css("--neg");
+  S.cell.forEach((row, d) => {
+    el("text", { x: m.l - 8, y: m.t + d * ch + ch / 2 + 4, "text-anchor": "end" }, svg).textContent = S.days[d];
+    row.forEach((v, h) => {
+      const t = Math.min(Math.abs(v) / lim, 1);
+      const r = el("rect", { x: m.l + h * cw + 1, y: m.t + d * ch + 1, width: cw - 2, height: ch - 2, rx: 3,
+        fill: mix(mid, v >= 0 ? pos : neg, Math.sqrt(t)) }, svg);
+      r.addEventListener("pointermove", ev => {
+        const b = svg.getBoundingClientRect();
+        tip.innerHTML = `<b>${S.days[d]} ${String(h).padStart(2, "0")}:00 UTC</b><br>median ${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} bp per hour`;
+        tip.style.display = "block";
+        tip.style.left = Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4) + "px";
+        tip.style.top = (ev.clientY - b.top + 14) + "px";
+      });
+      r.addEventListener("pointerleave", () => tip.style.display = "none");
+    });
+  });
+  for (let h = 0; h < 24; h += (W < 500 ? 6 : 3))
+    el("text", { x: m.l + h * cw + cw / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = String(h).padStart(2, "0");
+}
+function renderSeason(S) {
+  const hb = S.hour.indexOf(Math.max(...S.hour)), hw = S.hour.indexOf(Math.min(...S.hour));
+  const hh = h => String(h).padStart(2, "0") + ":00";
+  kpis($("#sz-kpis"), [
+    { label: "Best hour (UTC)", value: hh(hb), note: `${S.hour[hb] >= 0 ? "+" : ""}${S.hour[hb].toFixed(1)} bp · up on ${Math.round(S.hour_pos[hb] * 100)}% of coins` },
+    { label: "Worst hour (UTC)", value: hh(hw), note: `${S.hour[hw].toFixed(1)} bp · up on ${Math.round(S.hour_pos[hw] * 100)}% of coins` },
+    { label: "Repeats over time?", value: S.corr_hour.toFixed(2), note: "correlation 2021-23 vs 2024-26 (0 = no)" },
+    { label: `Trading the best ${S.trade.top_k} hours`, value: pct(S.trade.net, 1), cls: cls(S.trade.net), note: `after fees · ${pct(S.trade.gross, 0)} before · hold ${pct(S.trade.hold, 0)}` },
+  ]);
+  heatmap($("#sz-heat"), S);
+}
+
 async function load(name) { const r = await fetch(`data/${name}.json`, { cache: "no-store" }); return r.ok ? r.json() : null; }
 (async () => {
-  const [P, W, M, meta] = await Promise.all(["paper", "walkforward", "monkey", "meta"].map(load));
-  const draw = () => { if (P) renderLive(P); if (W) { WF = W; renderWF(); } if (M) renderMonkey(M); };
+  const [P, W, M, S, meta] = await Promise.all(["paper", "walkforward", "monkey", "seasonality", "meta"].map(load));
+  const draw = () => { if (P) renderLive(P); if (W) { WF = W; renderWF(); } if (M) renderMonkey(M); if (S) renderSeason(S); };
   $("#wf-coin").onchange = renderCoin;
   if (meta) $("#built").textContent = meta.built;
   draw();

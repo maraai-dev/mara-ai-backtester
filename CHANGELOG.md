@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Best hour to hold crypto?
+- `seasonality.py`: weekday × hour return study on 20 coins (Binance spot 1h, 2021 → today)
+- Checks consistency across coins, stability over time (first half vs second half) and a trade test after fees
+- Results: [results/seasonality/SEASONALITY.md](results/seasonality/SEASONALITY.md), heatmap PNG and JSON
+- Dashboard: new "Best hour" section with an interactive weekday × hour heatmap
+
 ## 2026-12-04 — Dashboard on GitHub Pages
 - `docs/index.html`: one-page dashboard, no frameworks and no external scripts. Hand-built SVG charts with hover tooltips, light and dark themes, works on phones
 - Live bot section: bot vs buy & hold, open positions, recent trades
