@@ -2,13 +2,13 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (5 days) · last update 2026-12-08 01:19 UTC
+Live since **2026-12-02 20:31 UTC** (6 days) · last update 2026-12-09 01:25 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.26%** | -15.88% |
-| open positions | 1 / 19 | 19 / 19 |
-| closed trades | 1 | — |
+| return since start | **-0.24%** | -15.99% |
+| open positions | 2 / 19 | 19 / 19 |
+| closed trades | 2 | — |
 | win rate | 0% | — |
 
 ![equity](equity.png)
@@ -17,12 +17,14 @@ Live since **2026-12-02 20:31 UTC** (5 days) · last update 2026-12-08 01:19 UTC
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| ATOMUSDT | 2026-12-07 16:00 | 1.041 | 1.034 | -0.67% |
+| BTCUSDT | 2026-12-08 15:00 | 46371.9 | 47370.9 | +2.15% |
+| DOTUSDT | 2026-12-09 00:00 | 0.524 | 0.524 | +0.00% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| ATOMUSDT | 2026-12-07 16:00 | 2026-12-08 14:00 | 22 | -2.31% |
 | DOGEUSDT | 2026-12-02 22:00 | 2026-12-03 05:00 | 7 | -4.14% |
 
 ## This month's parameters (picked on the previous 6 months only)
