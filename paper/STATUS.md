@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (16 days) · last update 2026-12-19 00:58 UTC
+Live since **2026-12-02 20:31 UTC** (17 days) · last update 2026-12-20 00:56 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.02%** | -13.56% |
+| return since start | **+0.23%** | -11.34% |
 | open positions | 0 / 19 | 19 / 19 |
-| closed trades | 14 | — |
-| win rate | 36% | — |
+| closed trades | 16 | — |
+| win rate | 44% | — |
 
 ![equity](equity.png)
 
@@ -21,6 +21,8 @@ None right now: waiting for RSI dips inside an uptrend.
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| AAVEUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +1.45% |
+| NEARUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +3.28% |
 | LTCUSDT | 2026-12-16 15:00 | 2026-12-17 11:00 | 20 | +1.16% |
 | LTCUSDT | 2026-12-15 06:00 | 2026-12-15 13:00 | 7 | +1.56% |
 | UNIUSDT | 2026-12-14 17:00 | 2026-12-14 20:00 | 3 | -2.24% |
@@ -34,7 +36,6 @@ None right now: waiting for RSI dips inside an uptrend.
 | DOTUSDT | 2026-12-09 00:00 | 2026-12-09 02:00 | 2 | -1.53% |
 | BTCUSDT | 2026-12-08 15:00 | 2026-12-09 12:00 | 21 | +6.79% |
 | ATOMUSDT | 2026-12-07 16:00 | 2026-12-08 14:00 | 22 | -2.31% |
-| DOGEUSDT | 2026-12-02 22:00 | 2026-12-03 05:00 | 7 | -4.14% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
