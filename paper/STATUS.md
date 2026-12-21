@@ -2,25 +2,36 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (17 days) · last update 2026-12-20 00:56 UTC
+Live since **2026-12-02 20:31 UTC** (18 days) · last update 2026-12-21 01:30 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **+0.23%** | -11.34% |
-| open positions | 0 / 19 | 19 / 19 |
-| closed trades | 16 | — |
-| win rate | 44% | — |
+| return since start | **-0.04%** | -14.18% |
+| open positions | 6 / 19 | 19 / 19 |
+| closed trades | 20 | — |
+| win rate | 40% | — |
 
 ![equity](equity.png)
 
 ## Open positions
 
-None right now: waiting for RSI dips inside an uptrend.
+| coin | since (UTC) | entry | last | unrealised |
+|---|---|---:|---:|---:|
+| BTCUSDT | 2026-12-20 22:00 | 45982.8 | 45993.6 | +0.02% |
+| ETHUSDT | 2026-12-20 14:00 | 1524.51 | 1523.49 | -0.07% |
+| ADAUSDT | 2026-12-20 02:00 | 0.1314 | 0.1308 | -0.46% |
+| DOGEUSDT | 2026-12-20 22:00 | 0.04835 | 0.04814 | -0.43% |
+| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.386 | +0.25% |
+| SUIUSDT | 2026-12-20 10:00 | 0.5928 | 0.5789 | -2.34% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| NEARUSDT | 2026-12-20 10:00 | 2026-12-20 15:00 | 5 | -1.56% |
+| ATOMUSDT | 2026-12-20 02:00 | 2026-12-20 20:00 | 18 | -1.44% |
+| LTCUSDT | 2026-12-20 03:00 | 2026-12-20 13:00 | 10 | +2.59% |
+| DOTUSDT | 2026-12-20 21:00 | 2026-12-20 22:00 | 1 | -1.40% |
 | AAVEUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +1.45% |
 | NEARUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +3.28% |
 | LTCUSDT | 2026-12-16 15:00 | 2026-12-17 11:00 | 20 | +1.16% |
@@ -32,10 +43,6 @@ None right now: waiting for RSI dips inside an uptrend.
 | DOTUSDT | 2026-12-10 22:00 | 2026-12-11 07:00 | 9 | -0.76% |
 | BTCUSDT | 2026-12-10 08:00 | 2026-12-10 15:00 | 7 | -1.01% |
 | AAVEUSDT | 2026-12-09 02:00 | 2026-12-09 12:00 | 10 | +2.85% |
-| DOTUSDT | 2026-12-09 03:00 | 2026-12-09 05:00 | 2 | -0.58% |
-| DOTUSDT | 2026-12-09 00:00 | 2026-12-09 02:00 | 2 | -1.53% |
-| BTCUSDT | 2026-12-08 15:00 | 2026-12-09 12:00 | 21 | +6.79% |
-| ATOMUSDT | 2026-12-07 16:00 | 2026-12-08 14:00 | 22 | -2.31% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
