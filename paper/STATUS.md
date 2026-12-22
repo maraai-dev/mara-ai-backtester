@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (18 days) · last update 2026-12-21 01:30 UTC
+Live since **2026-12-02 20:31 UTC** (19 days) · last update 2026-12-22 01:01 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.04%** | -14.18% |
-| open positions | 6 / 19 | 19 / 19 |
-| closed trades | 20 | — |
-| win rate | 40% | — |
+| return since start | **-0.84%** | -16.22% |
+| open positions | 4 / 19 | 19 / 19 |
+| closed trades | 24 | — |
+| win rate | 33% | — |
 
 ![equity](equity.png)
 
@@ -17,17 +17,19 @@ Live since **2026-12-02 20:31 UTC** (18 days) · last update 2026-12-21 01:30 UT
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| BTCUSDT | 2026-12-20 22:00 | 45982.8 | 45993.6 | +0.02% |
-| ETHUSDT | 2026-12-20 14:00 | 1524.51 | 1523.49 | -0.07% |
-| ADAUSDT | 2026-12-20 02:00 | 0.1314 | 0.1308 | -0.46% |
-| DOGEUSDT | 2026-12-20 22:00 | 0.04835 | 0.04814 | -0.43% |
-| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.386 | +0.25% |
-| SUIUSDT | 2026-12-20 10:00 | 0.5928 | 0.5789 | -2.34% |
+| ETHUSDT | 2026-12-20 14:00 | 1524.51 | 1485 | -2.59% |
+| DOGEUSDT | 2026-12-20 22:00 | 0.04835 | 0.04751 | -1.74% |
+| LTCUSDT | 2026-12-21 06:00 | 42.47 | 41.59 | -2.07% |
+| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.281 | -2.15% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| SUIUSDT | 2026-12-20 10:00 | 2026-12-21 12:00 | 26 | -4.44% |
+| ADAUSDT | 2026-12-21 15:00 | 2026-12-21 16:00 | 1 | -0.28% |
+| ADAUSDT | 2026-12-20 02:00 | 2026-12-21 14:00 | 36 | -4.07% |
+| BTCUSDT | 2026-12-20 22:00 | 2026-12-21 02:00 | 4 | -0.93% |
 | NEARUSDT | 2026-12-20 10:00 | 2026-12-20 15:00 | 5 | -1.56% |
 | ATOMUSDT | 2026-12-20 02:00 | 2026-12-20 20:00 | 18 | -1.44% |
 | LTCUSDT | 2026-12-20 03:00 | 2026-12-20 13:00 | 10 | +2.59% |
@@ -39,10 +41,6 @@ Live since **2026-12-02 20:31 UTC** (18 days) · last update 2026-12-21 01:30 UT
 | UNIUSDT | 2026-12-14 17:00 | 2026-12-14 20:00 | 3 | -2.24% |
 | LTCUSDT | 2026-12-14 07:00 | 2026-12-14 14:00 | 7 | +1.58% |
 | ETHUSDT | 2026-12-14 01:00 | 2026-12-14 10:00 | 9 | -0.37% |
-| AAVEUSDT | 2026-12-10 22:00 | 2026-12-11 04:00 | 6 | -1.27% |
-| DOTUSDT | 2026-12-10 22:00 | 2026-12-11 07:00 | 9 | -0.76% |
-| BTCUSDT | 2026-12-10 08:00 | 2026-12-10 15:00 | 7 | -1.01% |
-| AAVEUSDT | 2026-12-09 02:00 | 2026-12-09 12:00 | 10 | +2.85% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
