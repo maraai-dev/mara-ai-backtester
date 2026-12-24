@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (20 days) · last update 2026-12-23 01:04 UTC
+Live since **2026-12-02 20:31 UTC** (21 days) · last update 2026-12-24 01:01 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.88%** | -14.27% |
+| return since start | **-0.71%** | -14.42% |
 | open positions | 1 / 19 | 19 / 19 |
-| closed trades | 28 | — |
-| win rate | 29% | — |
+| closed trades | 29 | — |
+| win rate | 31% | — |
 
 ![equity](equity.png)
 
@@ -17,12 +17,13 @@ Live since **2026-12-02 20:31 UTC** (20 days) · last update 2026-12-23 01:04 UT
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.308 | -1.53% |
+| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.37 | -0.11% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| DOGEUSDT | 2026-12-23 14:00 | 2026-12-23 20:00 | 6 | +1.83% |
 | FILUSDT | 2026-12-22 05:00 | 2026-12-22 13:00 | 8 | -1.76% |
 | LTCUSDT | 2026-12-21 06:00 | 2026-12-22 02:00 | 20 | -1.30% |
 | DOGEUSDT | 2026-12-20 22:00 | 2026-12-22 03:00 | 29 | -0.61% |
@@ -37,7 +38,6 @@ Live since **2026-12-02 20:31 UTC** (20 days) · last update 2026-12-23 01:04 UT
 | DOTUSDT | 2026-12-20 21:00 | 2026-12-20 22:00 | 1 | -1.40% |
 | AAVEUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +1.45% |
 | NEARUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +3.28% |
-| LTCUSDT | 2026-12-16 15:00 | 2026-12-17 11:00 | 20 | +1.16% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
