@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (21 days) · last update 2026-12-24 01:01 UTC
+Live since **2026-12-02 20:31 UTC** (22 days) · last update 2026-12-25 01:02 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.71%** | -14.42% |
-| open positions | 1 / 19 | 19 / 19 |
-| closed trades | 29 | — |
-| win rate | 31% | — |
+| return since start | **-0.28%** | -12.57% |
+| open positions | 2 / 19 | 19 / 19 |
+| closed trades | 32 | — |
+| win rate | 34% | — |
 
 ![equity](equity.png)
 
@@ -17,12 +17,16 @@ Live since **2026-12-02 20:31 UTC** (21 days) · last update 2026-12-24 01:01 UT
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| UNIUSDT | 2026-12-20 22:00 | 4.375 | 4.37 | -0.11% |
+| DOGEUSDT | 2026-12-24 19:00 | 0.04931 | 0.05001 | +1.42% |
+| ATOMUSDT | 2026-12-24 19:00 | 0.939 | 0.962 | +2.45% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| UNIUSDT | 2026-12-20 22:00 | 2026-12-24 07:00 | 81 | +2.26% |
+| ATOMUSDT | 2026-12-24 04:00 | 2026-12-24 15:00 | 11 | +2.99% |
+| ATOMUSDT | 2026-12-24 02:00 | 2026-12-24 03:00 | 1 | -0.62% |
 | DOGEUSDT | 2026-12-23 14:00 | 2026-12-23 20:00 | 6 | +1.83% |
 | FILUSDT | 2026-12-22 05:00 | 2026-12-22 13:00 | 8 | -1.76% |
 | LTCUSDT | 2026-12-21 06:00 | 2026-12-22 02:00 | 20 | -1.30% |
@@ -35,9 +39,6 @@ Live since **2026-12-02 20:31 UTC** (21 days) · last update 2026-12-24 01:01 UT
 | NEARUSDT | 2026-12-20 10:00 | 2026-12-20 15:00 | 5 | -1.56% |
 | ATOMUSDT | 2026-12-20 02:00 | 2026-12-20 20:00 | 18 | -1.44% |
 | LTCUSDT | 2026-12-20 03:00 | 2026-12-20 13:00 | 10 | +2.59% |
-| DOTUSDT | 2026-12-20 21:00 | 2026-12-20 22:00 | 1 | -1.40% |
-| AAVEUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +1.45% |
-| NEARUSDT | 2026-12-19 17:00 | 2026-12-19 22:00 | 5 | +3.28% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
