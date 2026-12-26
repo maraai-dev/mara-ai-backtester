@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (22 days) · last update 2026-12-25 01:02 UTC
+Live since **2026-12-02 20:31 UTC** (23 days) · last update 2026-12-26 01:00 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **-0.28%** | -12.57% |
-| open positions | 2 / 19 | 19 / 19 |
-| closed trades | 32 | — |
-| win rate | 34% | — |
+| return since start | **+0.14%** | -12.00% |
+| open positions | 5 / 19 | 19 / 19 |
+| closed trades | 34 | — |
+| win rate | 38% | — |
 
 ![equity](equity.png)
 
@@ -17,13 +17,18 @@ Live since **2026-12-02 20:31 UTC** (22 days) · last update 2026-12-25 01:02 UT
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| DOGEUSDT | 2026-12-24 19:00 | 0.04931 | 0.05001 | +1.42% |
-| ATOMUSDT | 2026-12-24 19:00 | 0.939 | 0.962 | +2.45% |
+| DOGEUSDT | 2026-12-25 17:00 | 0.04977 | 0.05021 | +0.88% |
+| DOTUSDT | 2026-12-25 18:00 | 0.557 | 0.56 | +0.54% |
+| ATOMUSDT | 2026-12-25 15:00 | 0.953 | 0.965 | +1.26% |
+| NEARUSDT | 2026-12-25 14:00 | 2.221 | 2.264 | +1.94% |
+| UNIUSDT | 2026-12-25 17:00 | 4.415 | 4.499 | +1.90% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| ATOMUSDT | 2026-12-24 19:00 | 2026-12-25 01:00 | 6 | +3.41% |
+| DOGEUSDT | 2026-12-24 19:00 | 2026-12-25 05:00 | 10 | +2.21% |
 | UNIUSDT | 2026-12-20 22:00 | 2026-12-24 07:00 | 81 | +2.26% |
 | ATOMUSDT | 2026-12-24 04:00 | 2026-12-24 15:00 | 11 | +2.99% |
 | ATOMUSDT | 2026-12-24 02:00 | 2026-12-24 03:00 | 1 | -0.62% |
@@ -37,8 +42,6 @@ Live since **2026-12-02 20:31 UTC** (22 days) · last update 2026-12-25 01:02 UT
 | ADAUSDT | 2026-12-20 02:00 | 2026-12-21 14:00 | 36 | -4.07% |
 | BTCUSDT | 2026-12-20 22:00 | 2026-12-21 02:00 | 4 | -0.93% |
 | NEARUSDT | 2026-12-20 10:00 | 2026-12-20 15:00 | 5 | -1.56% |
-| ATOMUSDT | 2026-12-20 02:00 | 2026-12-20 20:00 | 18 | -1.44% |
-| LTCUSDT | 2026-12-20 03:00 | 2026-12-20 13:00 | 10 | +2.59% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
