@@ -2,27 +2,31 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (25 days) · last update 2026-12-28 01:09 UTC
+Live since **2026-12-02 20:31 UTC** (26 days) · last update 2026-12-29 01:50 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **+0.42%** | -14.34% |
-| open positions | 1 / 19 | 19 / 19 |
-| closed trades | 43 | — |
-| win rate | 44% | — |
+| return since start | **+0.04%** | -15.54% |
+| open positions | 0 / 19 | 19 / 19 |
+| closed trades | 49 | — |
+| win rate | 39% | — |
 
 ![equity](equity.png)
 
 ## Open positions
 
-| coin | since (UTC) | entry | last | unrealised |
-|---|---|---:|---:|---:|
-| BTCUSDT | 2026-12-26 06:00 | 48976.1 | 49212.7 | +0.48% |
+None right now: waiting for RSI dips inside an uptrend.
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| UNIUSDT | 2026-12-28 06:00 | 2026-12-28 07:00 | 1 | -1.14% |
+| TRXUSDT | 2026-12-28 07:00 | 2026-12-28 12:00 | 5 | -0.72% |
+| BNBUSDT | 2026-12-28 02:00 | 2026-12-28 07:00 | 5 | -1.61% |
+| ETHUSDT | 2026-12-28 13:00 | 2026-12-28 14:00 | 1 | -0.44% |
+| ETHUSDT | 2026-12-28 01:00 | 2026-12-28 07:00 | 6 | -2.38% |
+| BTCUSDT | 2026-12-26 06:00 | 2026-12-28 01:00 | 43 | -0.53% |
 | INJUSDT | 2026-12-27 13:00 | 2026-12-27 17:00 | 4 | +1.86% |
 | INJUSDT | 2026-12-26 11:00 | 2026-12-27 07:00 | 20 | +1.85% |
 | UNIUSDT | 2026-12-25 17:00 | 2026-12-27 08:00 | 39 | +6.20% |
@@ -32,12 +36,6 @@ Live since **2026-12-02 20:31 UTC** (25 days) · last update 2026-12-28 01:09 UT
 | ATOMUSDT | 2026-12-25 15:00 | 2026-12-26 07:00 | 16 | -0.93% |
 | DOTUSDT | 2026-12-25 18:00 | 2026-12-26 03:00 | 9 | -1.10% |
 | DOGEUSDT | 2026-12-25 17:00 | 2026-12-26 09:00 | 16 | -1.72% |
-| ATOMUSDT | 2026-12-24 19:00 | 2026-12-25 01:00 | 6 | +3.41% |
-| DOGEUSDT | 2026-12-24 19:00 | 2026-12-25 05:00 | 10 | +2.21% |
-| UNIUSDT | 2026-12-20 22:00 | 2026-12-24 07:00 | 81 | +2.26% |
-| ATOMUSDT | 2026-12-24 04:00 | 2026-12-24 15:00 | 11 | +2.99% |
-| ATOMUSDT | 2026-12-24 02:00 | 2026-12-24 03:00 | 1 | -0.62% |
-| DOGEUSDT | 2026-12-23 14:00 | 2026-12-23 20:00 | 6 | +1.83% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
