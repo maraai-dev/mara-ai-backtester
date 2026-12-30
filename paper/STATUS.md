@@ -2,12 +2,12 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (26 days) · last update 2026-12-29 01:50 UTC
+Live since **2026-12-02 20:31 UTC** (27 days) · last update 2026-12-30 01:00 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **+0.04%** | -15.54% |
-| open positions | 0 / 19 | 19 / 19 |
+| return since start | **+0.10%** | -15.87% |
+| open positions | 1 / 19 | 19 / 19 |
 | closed trades | 49 | — |
 | win rate | 39% | — |
 
@@ -15,7 +15,9 @@ Live since **2026-12-02 20:31 UTC** (26 days) · last update 2026-12-29 01:50 UT
 
 ## Open positions
 
-None right now: waiting for RSI dips inside an uptrend.
+| coin | since (UTC) | entry | last | unrealised |
+|---|---|---:|---:|---:|
+| UNIUSDT | 2026-12-29 20:00 | 4.511 | 4.567 | +1.24% |
 
 ## Last 15 closed trades
 
