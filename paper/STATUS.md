@@ -2,14 +2,14 @@
 
 **Strategy:** `rsi_dip_in_trend` on 1h · long or flat · 19 coins, equal weight · Binance spot prices · fee 0.1% per side · virtual money
 
-Live since **2026-12-02 20:31 UTC** (29 days) · last update 2027-01-01 01:06 UTC
+Live since **2026-12-02 20:31 UTC** (30 days) · last update 2027-01-02 05:56 UTC
 
 | | bot | buy & hold same coins |
 |---|---:|---:|
-| return since start | **+0.13%** | -14.38% |
-| open positions | 4 / 19 | 19 / 19 |
-| closed trades | 53 | — |
-| win rate | 38% | — |
+| return since start | **+0.04%** | -17.79% |
+| open positions | 1 / 19 | 19 / 19 |
+| closed trades | 57 | — |
+| win rate | 39% | — |
 
 ![equity](equity.png)
 
@@ -17,15 +17,16 @@ Live since **2026-12-02 20:31 UTC** (29 days) · last update 2027-01-01 01:06 UT
 
 | coin | since (UTC) | entry | last | unrealised |
 |---|---|---:|---:|---:|
-| BTCUSDT | 2026-12-31 16:00 | 49166.7 | 49279.5 | +0.23% |
-| ETHUSDT | 2026-12-31 16:00 | 1587.51 | 1594.8 | +0.46% |
-| NEARUSDT | 2026-12-31 16:00 | 2.506 | 2.501 | -0.20% |
-| UNIUSDT | 2026-12-31 17:00 | 4.761 | 4.803 | +0.88% |
+| NEARUSDT | 2027-01-02 02:00 | 2.536 | 2.519 | -0.67% |
 
 ## Last 15 closed trades
 
 | coin | entry (UTC) | exit (UTC) | hours | P&L |
 |---|---|---|---:|---:|
+| UNIUSDT | 2026-12-31 17:00 | 2027-01-02 00:00 | 31 | -4.31% |
+| NEARUSDT | 2026-12-31 16:00 | 2027-01-01 06:00 | 14 | +3.62% |
+| ETHUSDT | 2026-12-31 16:00 | 2027-01-01 10:00 | 18 | +1.82% |
+| BTCUSDT | 2026-12-31 16:00 | 2027-01-01 14:00 | 22 | -0.63% |
 | INJUSDT | 2026-12-31 15:00 | 2026-12-31 16:00 | 1 | -1.47% |
 | DOTUSDT | 2026-12-31 14:00 | 2026-12-31 15:00 | 1 | -2.06% |
 | ADAUSDT | 2026-12-31 15:00 | 2026-12-31 17:00 | 2 | -2.10% |
@@ -37,10 +38,6 @@ Live since **2026-12-02 20:31 UTC** (29 days) · last update 2027-01-01 01:06 UT
 | ETHUSDT | 2026-12-28 01:00 | 2026-12-28 07:00 | 6 | -2.38% |
 | BTCUSDT | 2026-12-26 06:00 | 2026-12-28 01:00 | 43 | -0.53% |
 | INJUSDT | 2026-12-27 13:00 | 2026-12-27 17:00 | 4 | +1.86% |
-| INJUSDT | 2026-12-26 11:00 | 2026-12-27 07:00 | 20 | +1.85% |
-| UNIUSDT | 2026-12-25 17:00 | 2026-12-27 08:00 | 39 | +6.20% |
-| ETHUSDT | 2026-12-26 06:00 | 2026-12-27 07:00 | 25 | +1.83% |
-| AAVEUSDT | 2026-12-26 03:00 | 2026-12-26 17:00 | 14 | +0.81% |
 
 ## This month's parameters (picked on the previous 6 months only)
 
